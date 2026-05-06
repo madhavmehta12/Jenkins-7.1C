@@ -1,0 +1,52 @@
+\pipeline {
+    agent any
+
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
+    stages {
+
+        stage('Build') {
+            steps {
+                echo 'Building project using Maven'
+            }
+        }
+
+        stage('Unit and Integration Tests') {
+            steps {
+                echo 'Running tests using JUnit and Selenium'
+            }
+        }
+
+        stage('Code Analysis') {
+            steps {
+                echo 'Analyzing code using SonarQube'
+            }
+        }
+
+        stage('Security Scan') {
+            steps {
+                echo 'Scanning vulnerabilities using OWASP ZAP'
+            }
+        }
+
+        stage('Deploy to Staging') {
+            steps {
+                echo 'Deploying to AWS EC2 (Staging)'
+            }
+        }
+
+        stage('Integration Tests on Staging') {
+            steps {
+                echo 'Running staging tests using Postman/Newman'
+            }
+        }
+
+        stage('Deploy to Production') {
+            steps {
+                echo 'Deploying to AWS EC2 (Production)'
+            }
+        }
+    }
+}
